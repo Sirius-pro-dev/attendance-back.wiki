@@ -34,4 +34,6 @@
 - [mongodb](https://www.mongodb.com/)
 - [mongoosejs](https://mongoosejs.com/)
 
+## Схемы DB
+ Вы можете ознакомиться с ними [здесь](https://drive.google.com/file/d/1AxeBHLUEQdc7azSxHcmnLPQOZsAN5mq5/view?usp=sharing)
 
