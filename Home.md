@@ -38,4 +38,4 @@
  Вы можете ознакомиться с ними [здесь](https://drive.google.com/file/d/1AxeBHLUEQdc7azSxHcmnLPQOZsAN5mq5/view?usp=sharing)
 
 ## Swagger
- Вы можете ознакомиться со схемой [здесь](https://drive.google.com/file/d/1AxeBHLUEQdc7azSxHcmnLPQOZsAN5mq5/view?usp=sharing)
+ Вы можете ознакомиться со схемой [здесь](https://github.com/Sirius-pro-dev/attendance-back/wiki/swagger)
