@@ -1,3 +1,8 @@
+### Для быстрого и удобного просмотра схемы советую воспользоваться [swagger online](https://editor.swagger.io/)
+
+Необходжимо копировать `yml` код ниже, и вставить его в [swagger online](https://editor.swagger.io/)
+
+
 ```yml
 openapi: 3.0.3
 info:
