@@ -8,7 +8,7 @@ openapi: 3.0.3
 info:
   title: attendance
   version: 1.0.0
-  description: 'Все запросы отправляются с хэдером `Authorization: Bearer *access_token*`, кроме `/auth/login`'
+  description: 'Все запросы отправляются с хэдером `Authorization: Bearer *access_token*`'
 tags:
   - name: Users/Пользователь
     description: Действия с пользователями
@@ -809,7 +809,7 @@ paths:
     post:
       tags:
         - Auth/Аутентификация
-      summary: Получение всех пользователей
+      summary: log in
       requestBody:
         content:
           application/json:
@@ -824,7 +824,7 @@ paths:
                   example: my password
       responses:
         '200':
-          description: Успешное выполнение, iat указывается в минутах
+          description: Успешное выполнение, iat указывается в секундах
           content:
             application/json:
               schema:
@@ -851,6 +851,62 @@ paths:
                   error:
                     type: string
                     example: Unauthorized
+  
+  /auth/registration:
+    post:
+      tags:
+        - Auth/Аутентификация
+      summary: sign in
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: my email
+                lastname:
+                  type: string
+                  example: Амантаев
+                firstname:
+                  type: string
+                  example: Артур
+                middlename:
+                  type: string
+                  example: Махмудович
+                password:
+                  type: string
+                  example: my password
+      responses:
+        '200':
+          description: Успешное выполнение, iat указывается в секундах
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    token:
+                      type: string
+                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+                    iat:
+                      type: number
+                      example: 123123123
+        '409':
+          description: Пользователь с таким email уже зарегистрирован
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Conflict
 
   /auth/refresh:
     post:
@@ -873,4 +929,5 @@ paths:
                     example: 123123123
         '400':
           description: невалидные данные
+
 ```
