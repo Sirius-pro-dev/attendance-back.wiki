@@ -7,14 +7,19 @@
 openapi: 3.0.3
 info:
   title: attendance
-  version: 1.0.11
-  description: 'Все запросы отправляются с хэдером `Authorization: Bearer access_token`'
+  version: 1.0.0
+  description: 'Все запросы отправляются с хэдером `Authorization: Bearer *access_token*`, кроме `/auth/login`'
 tags:
   - name: Users/Пользователь
-    description: Действия с объектами
+    description: Действия с пользователями
   - name: Groups/Группы
+    description: Действия с группами
   - name: Sessions/Сессия(пара)
+    description: Действия с сессиями
   - name: Attendings/Посещаемость(отметка о посещении)
+    description: Действия с посещаемостью
+  - name: Auth/Аутентификация
+    description: Авторизация и регистрация пользователя
 
 paths:
   /users:
@@ -229,6 +234,7 @@ paths:
                   error:
                     type: string
                     example: Unauthorized
+
   /groups:
     get:
       tags:
@@ -393,6 +399,7 @@ paths:
                   error:
                     type: string
                     example: Unauthorized
+
   /sessions:
     get:
       tags:
@@ -797,5 +804,75 @@ paths:
                   error:
                     type: string
                     example: Unauthorized
+
+  /auth/login:
+    post:
+      tags:
+        - Auth/Аутентификация
+      summary: Получение всех пользователей
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                login:
+                  type: string
+                  example: my login
+                password:
+                  type: string
+                  example: my password
+      responses:
+        '200':
+          description: Успешное выполнение, iat указывается в минутах
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    token:
+                      type: string
+                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+                    iat:
+                      type: number
+                      example: 123123123
+        '401':
+          description: Неавторизованный доступ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Unauthorized
+
+  /auth/refresh:
+    post:
+      tags:
+        - Auth/Аутентификация
+      summary: Обновление токена
+      responses:
+        '200':
+          description: Успешное выполнение
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access:
+                    type: string
+                    example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+                  iat:
+                    type: number
+                    example: 123123123
+        '400':
+          description: невалидные данные
+
 
 ```
