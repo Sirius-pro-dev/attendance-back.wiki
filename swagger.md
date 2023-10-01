@@ -49,9 +49,9 @@ paths:
                     middle_name:
                       type: string
                       example: 'Иванов'
-                    login:
+                    email:
                       type: string
-                      example: 'myLogin'
+                      example: 'myemail'
                     role:
                       type: string
                       example: 'Студент'
@@ -85,9 +85,9 @@ paths:
                 middle_name:
                   type: string
                   example: 'Иванов'
-                login:
+                email:
                   type: string
-                  example: 'myLogin'
+                  example: 'myemail'
                 password:
                   type: string
                   example: '123'
@@ -138,9 +138,9 @@ paths:
                   middle_name:
                     type: string
                     example: 'Иванов'
-                  login:
+                  email:
                     type: string
-                    example: 'myLogin'
+                    example: 'myemail'
                   role:
                     type: string
                     example: 'Студент'
@@ -181,9 +181,9 @@ paths:
                 middle_name:
                   type: string
                   example: 'Иванов'
-                login:
+                email:
                   type: string
-                  example: 'myLogin'
+                  example: 'myemail'
                 role:
                   type: string
                   example: 'Студент'
@@ -816,9 +816,9 @@ paths:
             schema:
               type: object
               properties:
-                login:
+                email:
                   type: string
-                  example: my login
+                  example: my email
                 password:
                   type: string
                   example: my password
