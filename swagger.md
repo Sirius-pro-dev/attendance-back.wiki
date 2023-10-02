@@ -8,7 +8,7 @@ openapi: 3.0.3
 info:
   title: attendance
   version: 1.0.0
-  description: 'Все запросы отправляются с хэдером `Authorization: Bearer *access_token*`'
+  description: 'Все запросы отправляются с хэдером `Authorization: Bearer *access_token*`, кромер блока auth '
 tags:
   - name: Users/Пользователь
     description: Действия с пользователями
@@ -824,7 +824,7 @@ paths:
                   example: my password
       responses:
         '200':
-          description: Успешное выполнение, iat указывается в секундах
+          description: Успешное выполнение, iat указывается в днях
           content:
             application/json:
               schema:
@@ -832,15 +832,18 @@ paths:
                 items:
                   type: object
                   properties:
-                    id:
-                      type: string
-                      format: uuid
-                    token:
+                    newAccessToken:
                       type: string
                       example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                    iat:
-                      type: number
-                      example: 123123123
+                    newRefreshToken:
+                      type: string
+                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+                    accessExpiresIn:
+                      type: string
+                      example: '1d'
+                    refreshExpiresIn:
+                      type: string
+                      example: '7d'
         '401':
           description: Неавторизованный доступ
           content:
@@ -880,7 +883,7 @@ paths:
                   example: my password
       responses:
         '200':
-          description: Успешное выполнение, iat указывается в секундах
+          description: Успешное выполнение, iat указывается в днях
           content:
             application/json:
               schema:
@@ -888,15 +891,18 @@ paths:
                 items:
                   type: object
                   properties:
-                    id:
-                      type: string
-                      format: uuid
-                    token:
+                    newAccessToken:
                       type: string
                       example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                    iat:
-                      type: number
-                      example: 123123123
+                    newRefreshToken:
+                      type: string
+                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+                    accessExpiresIn:
+                      type: string
+                      example: '1d'
+                    refreshExpiresIn:
+                      type: string
+                      example: '7d'
         '409':
           description: Пользователь с таким email уже зарегистрирован
           content:
@@ -913,6 +919,13 @@ paths:
       tags:
         - Auth/Аутентификация
       summary: Обновление токена
+      parameters:
+        - name: refreshToken
+          in: header
+          description: refreshToken
+          required: true
+          schema:
+            type: string
       responses:
         '200':
           description: Успешное выполнение
@@ -921,12 +934,9 @@ paths:
               schema:
                 type: object
                 properties:
-                  access:
+                  newAccessToken:
                     type: string
                     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-                  iat:
-                    type: number
-                    example: 123123123
         '400':
           description: невалидные данные
 
