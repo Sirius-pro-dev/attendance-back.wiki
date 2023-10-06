@@ -489,6 +489,60 @@ paths:
                     type: string
                     example: Unauthorized
 
+  /session/QRCode:
+    get:
+      tags:
+        - Sessions/Сессия(пара)
+      summary: Получение сессии по идентификатору
+      parameters:
+        - name: url
+          in: header
+          description: ссылка для генерации
+          schema:
+            type: string
+          required: true
+          
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  title:
+                    type: string
+                    example: 'Программирование'
+                  timeFrom:
+                    type: string
+                    format: date-time
+                  timeTo:
+                    type: string
+                    format: date-time
+                  author:
+                    type: string
+                    format: uuid
+                  groupsID:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+        '401':
+          description: Неавторизованный доступ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Unauthorized
+    
+    
+  
   /session/{sessionID}:
     get:
       tags:
