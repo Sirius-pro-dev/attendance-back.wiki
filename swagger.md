@@ -504,32 +504,23 @@ paths:
           
       responses:
         '200':
-          description: successful operation
+          description: OK
+          content:
+            multipart/mixed:
+              schema:
+                type: string
+                format: binary
+                example: <binary-data>
+        '400':
+          description: Bad Request
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  id:
+                  error:
                     type: string
-                    format: uuid
-                  title:
-                    type: string
-                    example: 'Программирование'
-                  timeFrom:
-                    type: string
-                    format: date-time
-                  timeTo:
-                    type: string
-                    format: date-time
-                  author:
-                    type: string
-                    format: uuid
-                  groupsID:
-                    type: array
-                    items:
-                      type: string
-                      format: uuid
+                    example: url not loyal
         '401':
           description: Неавторизованный доступ
           content:
@@ -993,6 +984,8 @@ paths:
                     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
         '400':
           description: невалидные данные
+
+
 
 
 ```
