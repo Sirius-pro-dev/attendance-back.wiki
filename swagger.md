@@ -14,8 +14,8 @@ tags:
     description: Действия с пользователями
   - name: Groups/Группы
     description: Действия с группами
-  - name: Sessions/Сессия(пара)
-    description: Действия с сессиями
+  - name: Meetings/Встреча(пара)
+    description: Действия с встречами
   - name: Attendings/Посещаемость(отметка о посещении)
     description: Действия с посещаемостью
   - name: Auth/Аутентификация
@@ -400,10 +400,10 @@ paths:
                     type: string
                     example: Unauthorized
 
-  /sessions:
+  /meetings:
     get:
       tags:
-        - Sessions/Сессия(пара)
+        - Meetings/Встреча(пара)
       summary: Получение всех сессий
       responses:
         '200':
@@ -447,10 +447,10 @@ paths:
                     type: string
                     example: Unauthorized
 
-  /session:
+  /meeting:
     post:
       tags:
-        - Sessions/Сессия(пара)
+        - Meetings/Встреча(пара)
       summary: 'Создание сессии'
       requestBody:
         content:
@@ -489,10 +489,10 @@ paths:
                     type: string
                     example: Unauthorized
 
-  /session/QRCode:
+  /meeting/QRCode:
     get:
       tags:
-        - Sessions/Сессия(пара)
+        - Meetings/Встреча(пара)
       summary: Получение qr для сессии
       parameters:
         - name: url
@@ -501,7 +501,7 @@ paths:
           schema:
             type: string
           required: true
-          
+
       responses:
         '200':
           description: OK
@@ -531,16 +531,14 @@ paths:
                   error:
                     type: string
                     example: Unauthorized
-    
-    
-  
-  /session/{sessionID}:
+
+  /meeting/{meetingID}:
     get:
       tags:
-        - Sessions/Сессия(пара)
+        - Meetings/Встреча(пара)
       summary: Получение сессии по идентификатору
       parameters:
-        - name: sessionID
+        - name: meetingID
           in: path
           required: true
           schema:
@@ -586,10 +584,10 @@ paths:
                     example: Unauthorized
     put:
       tags:
-        - Sessions/Сессия(пара)
+        - Meetings/Встреча(пара)
       summary: Изменение сессии
       parameters:
-        - name: sessionID
+        - name: meetingID
           in: path
           required: true
           schema:
@@ -644,10 +642,10 @@ paths:
                     example: Unauthorized
     delete:
       tags:
-        - Sessions/Сессия(пара)
+        - Meetings/Встреча(пара)
       summary: Удаление сессии
       parameters:
-        - name: sessionID
+        - name: meetingID
           in: path
           required: true
           schema:
@@ -685,7 +683,7 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    sessionID:
+                    meetingID:
                       type: string
                       format: uuid
                     studentID:
@@ -715,7 +713,7 @@ paths:
           application/json:
             schema:
               properties:
-                sessionID:
+                meetingID:
                   type: string
                   format: uuid
                 studentID:
@@ -759,7 +757,7 @@ paths:
                   id:
                     type: string
                     format: uuid
-                  sessionID:
+                  meetingID:
                     type: string
                     format: uuid
                   studentID:
@@ -796,7 +794,7 @@ paths:
             schema:
               type: object
               properties:
-                sessionID:
+                meetingID:
                   type: string
                   format: uuid
                 studentID:
@@ -899,7 +897,7 @@ paths:
                   error:
                     type: string
                     example: Unauthorized
-  
+
   /auth/registration:
     post:
       tags:
@@ -984,8 +982,5 @@ paths:
                     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
         '400':
           description: невалидные данные
-
-
-
 
 ```
