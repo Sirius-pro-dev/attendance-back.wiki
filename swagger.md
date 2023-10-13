@@ -37,24 +37,31 @@ paths:
                 items:
                   type: object
                   properties:
-                    id:
-                      type: string
-                      format: uuid
-                    first_name:
+                    firstname:
                       type: string
                       example: 'Иван'
-                    last_name:
+                    lastname:
                       type: string
                       example: 'Иванович'
-                    middle_name:
+                    middlename:
                       type: string
                       example: 'Иванов'
                     email:
                       type: string
                       example: 'myemail'
-                    role:
+                    password:
                       type: string
-                      example: 'Студент'
+                      example: 'mypassword'
+                    refreshToken:
+                      type: string
+                      example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIyOWFkNzQ4My1lNmI2LTRlMTktYTVkOS04ZmZiMmQ3MzJjMDkiLCJpYXQiOjE2OTcxOTY2ODR9.D0U9plOSSCuHdvW33mfxjE8AHnn5gI-_e77L8vUmOTo'
+                    userId:
+                      type: string
+                      format: uuid
+                      example: '29ad7483-e6b6-4e19-a5d9-8ffb2d732c09'
+                    password_hash:
+                      type: string
+                      example: '$2b$10$vFjpSPap1VnV/6JaorTAjuhl59LgSWaJhIIiCyFSZ8kpK2MFmbJCK'
         '401':
           description: Неавторизованный доступ
           content:
@@ -64,7 +71,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /user:
     post:
@@ -76,13 +83,13 @@ paths:
           application/json:
             schema:
               properties:
-                first_name:
+                firstname:
                   type: string
                   example: 'Иван'
-                last_name:
+                lastname:
                   type: string
                   example: 'Иванович'
-                middle_name:
+                middlename:
                   type: string
                   example: 'Иванов'
                 email:
@@ -95,6 +102,13 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                properties:
+                  message:
+                    type: string
+                    example: 'Created'
         '401':
           description: Неавторизованный доступ
           content:
@@ -104,7 +118,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /user/{userID}:
     get:
@@ -153,7 +167,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     put:
       tags:
         - Users/Пользователь
@@ -209,7 +223,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     delete:
       tags:
         - Users/Пользователь
@@ -233,7 +247,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /groups:
     get:
@@ -265,7 +279,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /group:
     post:
@@ -293,7 +307,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /group/{groupID}:
     get:
@@ -330,7 +344,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     put:
       tags:
         - Groups/Группы
@@ -374,7 +388,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     delete:
       tags:
         - Groups/Группы
@@ -398,7 +412,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /meetings:
     get:
@@ -445,7 +459,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /meeting:
     post:
@@ -487,7 +501,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /meeting/QRCode:
     get:
@@ -530,7 +544,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /meeting/{meetingID}:
     get:
@@ -581,7 +595,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     put:
       tags:
         - Meetings/Встреча(пара)
@@ -639,7 +653,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     delete:
       tags:
         - Meetings/Встреча(пара)
@@ -663,7 +677,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /attendings:
     get:
@@ -701,7 +715,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /attending:
     post:
@@ -732,7 +746,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /attending/{attendingID}:
     get:
@@ -775,7 +789,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     put:
       tags:
         - Attendings/Посещаемость(отметка о посещении)
@@ -822,7 +836,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
     delete:
       tags:
         - Attendings/Посещаемость(отметка о посещении)
@@ -846,7 +860,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /auth/login:
     post:
@@ -896,7 +910,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Unauthorized
+                    example: Неверный или истекший access-токен
 
   /auth/registration:
     post:
@@ -982,5 +996,6 @@ paths:
                     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
         '400':
           description: невалидные данные
+
 
 ```
