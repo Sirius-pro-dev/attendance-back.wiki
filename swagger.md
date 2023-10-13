@@ -109,6 +109,22 @@ paths:
                   message:
                     type: string
                     example: 'Created'
+        '400':
+          description: Плохой запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '401':
           description: Неавторизованный доступ
           content:
@@ -119,6 +135,17 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '409':
+          description: Name is already in use
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Email is already in use
+                    
 
   /user/{userID}:
     get:
@@ -168,6 +195,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
     put:
       tags:
         - Users/Пользователь
@@ -204,8 +241,8 @@ paths:
       responses:
         '200':
           description: successful operation
-        '409':
-          description: Name is already in use
+        '400':
+          description: Плохой запрос
           content:
             application/json:
               schema:
@@ -213,7 +250,13 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Name is already in use
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '401':
           description: Неавторизованный доступ
           content:
@@ -224,6 +267,26 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
+        '409':
+          description: Name is already in use
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Email is already in use
     delete:
       tags:
         - Users/Пользователь
@@ -248,6 +311,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User not found
 
   /groups:
     get:
@@ -298,6 +371,22 @@ paths:
       responses:
         '201':
           description: Created
+        '400':
+          description: Плохой запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '401':
           description: Неавторизованный доступ
           content:
@@ -308,6 +397,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '409':
+          description: Name is already in use
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Name is already in use
 
   /group/{groupID}:
     get:
@@ -345,6 +444,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Group not found
     put:
       tags:
         - Groups/Группы
@@ -369,8 +478,8 @@ paths:
       responses:
         '200':
           description: successful operation
-        '409':
-          description: Name is already in use
+        '400':
+          description: Плохой запрос
           content:
             application/json:
               schema:
@@ -378,7 +487,13 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Name is already in use
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '401':
           description: Неавторизованный доступ
           content:
@@ -389,6 +504,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '409':
+          description: Name is already in use
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Name is already in use
     delete:
       tags:
         - Groups/Группы
@@ -413,6 +538,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Group not found
 
   /meetings:
     get:
@@ -492,6 +627,22 @@ paths:
       responses:
         '201':
           description: Created
+        '400':
+          description: Плохой запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '401':
           description: Неавторизованный доступ
           content:
@@ -502,6 +653,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '409':
+          description: Name is already in use
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Title is already in use
 
   /meeting/QRCode:
     get:
@@ -596,6 +757,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Meeting not found
     put:
       tags:
         - Meetings/Встреча(пара)
@@ -634,6 +805,32 @@ paths:
       responses:
         '200':
           description: successful operation
+        '400':
+          description: Плохой запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Meeting not found
         '409':
           description: Name is already in use
           content:
@@ -643,7 +840,7 @@ paths:
                 properties:
                   error:
                     type: string
-                    example: Name is already in use
+                    example: Title is already in use
         '401':
           description: Неавторизованный доступ
           content:
@@ -678,6 +875,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Meeting not found
 
   /attendings:
     get:
@@ -737,6 +944,22 @@ paths:
       responses:
         '201':
           description: Created
+        '400':
+          description: Плохой запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '401':
           description: Неавторизованный доступ
           content:
@@ -747,6 +970,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '409':
+          description: Name is already in use
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: User is already in use
 
   /attending/{attendingID}:
     get:
@@ -790,6 +1023,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Attending not found
     put:
       tags:
         - Attendings/Посещаемость(отметка о посещении)
@@ -817,6 +1060,22 @@ paths:
       responses:
         '200':
           description: successful operation
+        '400':
+          description: Плохой запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid Data
+                  details:
+                    type: object
+                    properties:
+                      propertie:
+                        type: string
+                        example: propertie is required
         '409':
           description: Name is already in use
           content:
@@ -861,6 +1120,16 @@ paths:
                   error:
                     type: string
                     example: Неверный или истекший access-токен
+        '404':
+          description: Не найдено
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Attending not found
 
   /auth/login:
     post:
