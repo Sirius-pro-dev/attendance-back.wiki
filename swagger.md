@@ -20,7 +20,14 @@ tags:
     description: Действия с посещаемостью
   - name: Auth/Аутентификация
     description: Авторизация и регистрация пользователя
-
+servers:
+  - url: localhost:3002
+  - url: http://sirius.inno-js.ru:3002
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
 paths:
   /users:
     get:
@@ -337,12 +344,17 @@ paths:
                 items:
                   type: object
                   properties:
-                    id:
+                    groupId:
                       type: string
                       format: uuid
-                    title:
+                    name:
                       type: string
                       example: 'K0711-21/2'
+                    users:
+                      type: array
+                      items:
+                        type: string
+                        format: uuid
         '401':
           description: Неавторизованный доступ
           content:
@@ -428,10 +440,10 @@ paths:
               schema:
                 type: object
                 properties:
-                  id:
+                  groupId:
                     type: string
                     format: uuid
-                  title:
+                  name:
                     type: string
                     example: 'K0711-21/2'
         '401':
@@ -564,7 +576,7 @@ paths:
                 items:
                   type: object
                   properties:
-                    id:
+                    meetingId:
                       type: string
                       format: uuid
                     title:
@@ -576,10 +588,12 @@ paths:
                     timeTo:
                       type: string
                       format: date-time
-                    author:
-                      type: string
-                      format: uuid
-                    groupsID:
+                    teachers:
+                      type: array
+                      items:
+                        type: string
+                        format: uuid
+                    groups:
                       type: array
                       items:
                         type: string
@@ -603,24 +617,11 @@ paths:
       summary: 'Создание сессии'
       requestBody:
         content:
-          application/json:
-            schema:
-              properties:
-                title:
-                  type: string
-                  example: 'Программирование'
-                timeFrom:
-                  type: string
-                  format: date-time
-                timeTo:
-                  type: string
-                  format: date-time
-                authorID:
-                  type: string
-                  format: uuid
-                groupsID:
-                  type: array
-                  items:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  meetingId:
                     type: string
                     format: uuid
         required: true
@@ -727,7 +728,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  id:
+                  meetingId:
                     type: string
                     format: uuid
                   title:
@@ -739,10 +740,12 @@ paths:
                   timeTo:
                     type: string
                     format: date-time
-                  author:
-                    type: string
-                    format: uuid
-                  groupsID:
+                  teachers:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+                  groups:
                     type: array
                     items:
                       type: string
@@ -901,16 +904,16 @@ paths:
                 items:
                   type: object
                   properties:
-                    id:
+                    attendingId:
                       type: string
                       format: uuid
-                    meetingID:
+                    meeting:
                       type: string
                       format: uuid
-                    studentID:
+                    user:
                       type: string
                       format: uuid
-                    createdAt:
+                    joined_at:
                       type: string
                       format: date-time
         '401':
@@ -1001,16 +1004,16 @@ paths:
               schema:
                 type: object
                 properties:
-                  id:
+                  attendingId:
                     type: string
                     format: uuid
-                  meetingID:
+                  meeting:
                     type: string
                     format: uuid
-                  studentID:
+                  user:
                     type: string
                     format: uuid
-                  createdAt:
+                  joined_at:
                     type: string
                     format: date-time
         '401':
@@ -1265,6 +1268,7 @@ paths:
                     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
         '400':
           description: невалидные данные
+
 
 
 ```
